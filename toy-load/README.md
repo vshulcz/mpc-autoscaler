@@ -187,7 +187,10 @@ The HPA CPU target is calculated against the requested CPU. Raising
 `resources.requests.cpu` can lower reported utilization for the same load and
 delay scale-up; lowering it can make the HPA more sensitive.
 
-Enable Prometheus Operator integration when `ServiceMonitor` CRD is installed:
+Enable Prometheus Operator integration only after the Prometheus Operator CRDs
+are installed. `prometheusOperator.enabled=true` renders a `ServiceMonitor`;
+`prometheusOperator.podMonitor.enabled=true` additionally requires the
+`PodMonitor` CRD.
 
 ```bash
 helm upgrade --install toy-load deploy/helm/toy-load \
